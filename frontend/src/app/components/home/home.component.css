@@ -1,0 +1,23 @@
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Pulse dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Hero image zoom on load */
+section img {
+  transition: transform 8s ease;
+}
+
+section:hover img {
+  transform: scale(1.03);
+}

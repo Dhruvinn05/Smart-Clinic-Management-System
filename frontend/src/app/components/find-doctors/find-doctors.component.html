@@ -1,0 +1,109 @@
+<div class="min-h-screen bg-background page-transition">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-fade-in">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">Find Doctors</h1>
+      <p class="text-gray-600">Search and book appointments with our expert healthcare professionals</p>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="card mb-8 animate-slide-up">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">🔍 Search by name or specialization</label>
+          <input 
+            type="text" 
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="filterDoctors()"
+            placeholder="Search doctors..."
+            class="input-field"
+          />
+        </div>
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">🏥 Filter by Specialization</label>
+          <select 
+            [(ngModel)]="selectedSpecialization"
+            (ngModelChange)="filterDoctors()"
+            class="input-field"
+          >
+            <option value="">All Specializations</option>
+            <option *ngFor="let spec of specializations" [value]="spec">{{ spec }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="mb-6">
+      <p class="text-gray-600">
+        Found <span class="font-semibold text-primary">{{ filteredDoctors.length }}</span> doctors
+      </p>
+    </div>
+
+    <!-- Doctors Grid -->
+    <div *ngIf="filteredDoctors.length === 0" class="text-center py-12">
+      <div class="text-6xl mb-4">🔍</div>
+      <h3 class="text-xl font-semibold text-gray-700 mb-2">No doctors found</h3>
+      <p class="text-gray-500">Try adjusting your search criteria</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let doctor of filteredDoctors" 
+           class="card hover-lift cursor-pointer animate-scale-in"
+           (click)="viewDoctorProfile(doctor.id)">
+        <!-- Doctor Avatar -->
+        <div class="flex items-center mb-4">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-2xl font-bold mr-4">
+            {{ doctor.firstName.charAt(0) }}{{ doctor.lastName.charAt(0) }}
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">
+              Dr. {{ doctor.firstName }} {{ doctor.lastName }}
+            </h3>
+            <p class="text-sm text-primary font-medium">{{ doctor.specialization }}</p>
+          </div>
+        </div>
+
+        <!-- Doctor Info -->
+        <div class="space-y-2 mb-4">
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="mr-2">🏥</span>
+            <span>{{ doctor.departmentName }}</span>
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="mr-2">🎓</span>
+            <span>{{ doctor.qualification }}</span>
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="mr-2">⏰</span>
+            <span>{{ doctor.experienceYears }} years experience</span>
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="mr-2">💰</span>
+            <span class="font-semibold text-secondary">{{ doctor.consultationFee }}</span>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="mb-4 p-3 bg-blue-50 rounded-lg">
+          <p class="text-xs text-gray-600 mb-1">Available Hours:</p>
+          <p class="text-sm font-medium text-gray-800">{{ doctor.availableHours }}</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-2">
+          <button 
+            (click)="viewDoctorProfile(doctor.id); $event.stopPropagation()"
+            class="flex-1 px-4 py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-all">
+            View Profile
+          </button>
+          <button 
+            (click)="bookAppointment(doctor.id); $event.stopPropagation()"
+            class="flex-1 btn-primary">
+            Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

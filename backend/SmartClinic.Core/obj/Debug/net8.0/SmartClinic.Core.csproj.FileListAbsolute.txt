@@ -1,0 +1,11 @@
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/bin/Debug/net8.0/SmartClinic.Core.deps.json
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/bin/Debug/net8.0/SmartClinic.Core.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/bin/Debug/net8.0/SmartClinic.Core.pdb
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/SmartClinic.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/SmartClinic.Core.AssemblyInfoInputs.cache
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/SmartClinic.Core.AssemblyInfo.cs
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/SmartClinic.Core.csproj.CoreCompileInputs.cache
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/SmartClinic.Core.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/refint/SmartClinic.Core.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/SmartClinic.Core.pdb
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Core/obj/Debug/net8.0/ref/SmartClinic.Core.dll

@@ -1,0 +1,131 @@
+<div class="flex h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside [class]="'flex flex-col transition-all duration-300 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white shadow-2xl ' + (sidebarOpen ? 'w-72' : 'w-20')">
+
+    <!-- Logo -->
+    <div class="px-6 py-6 border-b border-white/10">
+      <div *ngIf="sidebarOpen" class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold text-white leading-tight">SmartClinic</h1>
+            <p class="text-xs text-blue-300 font-semibold">Admin Panel</p>
+          </div>
+        </div>
+        <button (click)="toggleSidebar()"
+          class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors text-blue-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+      </div>
+      <div *ngIf="!sidebarOpen" class="flex justify-center">
+        <div class="w-11 h-11 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+      <a *ngFor="let item of menuItems"
+        [routerLink]="item.route"
+        routerLinkActive="!bg-gradient-to-r !from-blue-600 !to-cyan-500 !text-white shadow-lg shadow-blue-500/30 scale-105"
+        [routerLinkActiveOptions]="{exact: false}"
+        [class]="'relative flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-slate-300 hover:bg-white/10 hover:text-white transition-all duration-200 group ' + (!sidebarOpen ? 'justify-center' : '')">
+        <span [innerHTML]="getIconSvg(item.icon)" class="flex-shrink-0 w-5 h-5"></span>
+        <span *ngIf="sidebarOpen" class="text-sm font-bold">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <!-- User + Logout -->
+    <div class="px-4 py-5 border-t border-white/10 space-y-3">
+      <div *ngIf="sidebarOpen" class="flex items-center gap-3 px-4 py-3 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+          <span class="text-sm font-bold text-white">{{ currentUser?.firstName?.charAt(0) }}{{ currentUser?.lastName?.charAt(0) }}</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-bold text-white truncate">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</p>
+          <p class="text-xs text-blue-300 truncate">Administrator</p>
+        </div>
+      </div>
+      <div *ngIf="!sidebarOpen" class="flex justify-center">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center shadow-md">
+          <span class="text-sm font-bold text-white">{{ currentUser?.firstName?.charAt(0) }}</span>
+        </div>
+      </div>
+      <button (click)="logout()"
+        [class]="'w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 hover:border-red-500/30 hover:text-red-300 transition-all text-sm font-bold group ' + (!sidebarOpen ? 'justify-center' : '')">
+        <svg class="w-5 h-5 flex-shrink-0 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
+        <span *ngIf="sidebarOpen">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <!-- Top Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-gray-200/50 shadow-sm z-10">
+      <div class="px-8 py-5 flex items-center justify-between gap-4">
+        <!-- Left: toggle + title -->
+        <div class="flex items-center gap-5">
+          <button *ngIf="!sidebarOpen" (click)="toggleSidebar()"
+            class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 transition-colors text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Welcome back, {{ currentUser?.firstName }}! 👋</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Here's what's happening with your clinic today</p>
+          </div>
+        </div>
+
+        <!-- Right: search + bell + avatar -->
+        <div class="flex items-center gap-4">
+          <!-- Search -->
+          <div class="hidden md:flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 w-64 hover:border-slate-300 transition-colors">
+            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" placeholder="Search..." class="bg-transparent text-sm text-slate-700 font-medium outline-none w-full placeholder-slate-400"/>
+          </div>
+          <!-- Bell -->
+          <button class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 transition-colors text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></span>
+          </button>
+          <!-- Avatar -->
+          <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+            <div class="w-11 h-11 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full flex items-center justify-center shadow-md shadow-blue-500/20">
+              <span class="text-sm font-bold text-white">{{ currentUser?.firstName?.charAt(0) }}</span>
+            </div>
+            <div class="hidden lg:block">
+              <p class="text-sm font-bold text-slate-900 leading-tight">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</p>
+              <p class="text-xs text-slate-500 font-medium">Administrator</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 overflow-y-auto">
+      <div class="p-8">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

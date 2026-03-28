@@ -1,0 +1,17 @@
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.csproj.AssemblyReference.cache
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.AssemblyInfoInputs.cache
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.AssemblyInfo.cs
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/bin/Debug/net8.0/SmartClinic.Infrastructure.deps.json
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/bin/Debug/net8.0/SmartClinic.Infrastructure.runtimeconfig.json
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/bin/Debug/net8.0/SmartClinic.Infrastructure.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/bin/Debug/net8.0/SmartClinic.Infrastructure.pdb
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/bin/Debug/net8.0/SmartClinic.Core.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/bin/Debug/net8.0/SmartClinic.Core.pdb
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartCli.843CD3B5.Up2Date
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/refint/SmartClinic.Infrastructure.dll
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.pdb
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/SmartClinic.Infrastructure.genruntimeconfig.cache
+/Users/dhruvinbhimani/Downloads/.Net Project/backend/SmartClinic.Infrastructure/obj/Debug/net8.0/ref/SmartClinic.Infrastructure.dll
